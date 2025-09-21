@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Engagement Analysis - Bank of Baroda Crisis</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f8fafc;
+            color: #374151;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+        
+        .limitation-notice {
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+        }
+        
+        .limitation-notice p {
+            margin: 4px 0;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .metric-card {
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .metric-card.red {
+            background: #fef2f2;
+        }
+        
+        .metric-card.green {
+            background: #f0fdf4;
+        }
+        
+        .metric-card.blue {
+            background: #eff6ff;
+        }
+        
+        .metric-card.yellow {
+            background: #fefce8;
+        }
+        
+        .metric-card.purple {
+            background: #faf5ff;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        
+        .metric-value.red {
+            color: #b91c1c;
+        }
+        
+        .metric-value.green {
+            color: #166534;
+        }
+        
+        .metric-value.blue {
+            color: #1d4ed8;
+        }
+        
+        .metric-value.yellow {
+            color: #a16207;
+        }
+        
+        .metric-value.purple {
+            color: #7c3aed;
+        }
+        
+        .metric-label {
+            font-size: 0.875rem;
+            color: #666;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .chart-container {
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 8px;
+        }
+        
+        .chart-container h3 {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+        
+        .full-width-chart {
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+        
+        .accounts-analysis {
+            background: #fefce8;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+        
+        .accounts-analysis h3 {
+            color: #a16207;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .accounts-grid h4 {
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .accounts-grid ul {
+            list-style: none;
+            font-size: 0.875rem;
+        }
+        
+        .accounts-grid li {
+            margin: 4px 0;
+        }
+        
+        .engagement-estimation {
+            background: #eff6ff;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+        
+        .engagement-estimation h3 {
+            color: #1e40af;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .estimation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            font-size: 0.875rem;
+        }
+        
+        .estimation-grid h4 {
+            font-weight: 500;
+        }
+        
+        .estimation-grid ul {
+            list-style: none;
+        }
+        
+        .estimation-grid li {
+            margin: 4px 0;
+        }
+        
+        .limitations {
+            background: #fef2f2;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid #ef4444;
+        }
+        
+        .limitations h3 {
+            color: #991b1b;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .limitations ul {
+            list-style: none;
+            font-size: 0.875rem;
+            color: #b91c1c;
+        }
+        
+        .limitations li {
+            margin: 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+        
+        @media (max-width: 768px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .accounts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .estimation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Social Media Engagement Analysis: Bank of Baroda Crisis</h1>
+            <div class="limitation-notice">
+                <p><strong>Analysis Limitation:</strong> URLs in dataset are truncated - Real-time API access needed for live engagement metrics</p>
+                <p><strong>Available Data:</strong> Follower counts, posting patterns, account verification status</p>
+            </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card red">
+                <div class="metric-value red">174</div>
+                <div class="metric-label">Total Posts</div>
+            </div>
+            <div class="metric-card green">
+                <div class="metric-value green">40.4K</div>
+                <div class="metric-label">Max Followers</div>
+            </div>
+            <div class="metric-card blue">
+                <div class="metric-value blue">8</div>
+                <div class="metric-label">Verified Accounts</div>
+            </div>
+            <div class="metric-card yellow">
+                <div class="metric-value yellow">67</div>
+                <div class="metric-label">Peak Hour Posts</div>
+            </div>
+            <div class="metric-card purple">
+                <div class="metric-value purple">892</div>
+                <div class="metric-label">Avg Followers</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h3>Platform Reach Analysis</h3>
+                <div class="chart-wrapper">
+                    <canvas id="platformChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h3>Hourly Posting Pattern</h3>
+                <div class="chart-wrapper">
+                    <canvas id="timeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- High Impact Accounts Chart -->
+        <div class="full-width-chart">
+            <h3>High-Impact Accounts (Top Influencers by Follower Count)</h3>
+            <div class="chart-wrapper">
+                <canvas id="influencerChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Geographic Engagement -->
+        <div class="full-width-chart">
+            <h3>Geographic Engagement Clusters</h3>
+            <div class="chart-wrapper">
+                <canvas id="geoChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Account Analysis -->
+        <div class="accounts-analysis">
+            <h3>Key Account Analysis</h3>
+            <div class="accounts-grid">
+                <div>
+                    <h4>Highest Reach Accounts:</h4>
+                    <ul>
+                        <li>• <strong>Live_Dainik:</strong> 40,424 followers (News outlet)</li>
+                        <li>• <strong>vijayaksharma:</strong> 11,722 followers (Banking expert)</li>
+                        <li>• <strong>tamil_15:</strong> 8,660 followers (Regional voice)</li>
+                        <li>• <strong>lagatarIN:</strong> 2,036 followers (News source)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Active Contributors:</h4>
+                    <ul>
+                        <li>• <strong>FerozeGandhi31:</strong> 4 posts, 1,735 followers</li>
+                        <li>• <strong>RtiCell15796:</strong> 3 posts, 1,478 followers</li>
+                        <li>• <strong>bankpediaa:</strong> Multiple posts, 3,552 followers</li>
+                        <li>• <strong>ManishK67484214:</strong> 5 posts, 436 followers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Engagement Estimation -->
+        <div class="engagement-estimation">
+            <h3>Estimated Engagement Metrics</h3>
+            <div class="estimation-grid">
+                <div>
+                    <h4>Potential Reach:</h4>
+                    <ul>
+                        <li>• Direct followers: ~155,000+</li>
+                        <li>• Estimated impressions: 500K-1M</li>
+                        <li>• Cross-platform visibility: High</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Engagement Patterns:</h4>
+                    <ul>
+                        <li>• Peak time: 12-18 hours (67 posts)</li>
+                        <li>• News accounts leading narrative</li>
+                        <li>• Banking community active participation</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Viral Indicators:</h4>
+                    <ul>
+                        <li>• Rapid 48-hour spread</li>
+                        <li>• Cross-platform amplification</li>
+                        <li>• Hashtag trending potential</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Limitations -->
+        <div class="limitations">
+            <h3>Analysis Limitations</h3>
+            <ul>
+                <li>• URLs in dataset are truncated - cannot access real-time metrics</li>
+                <li>• Actual likes, retweets, shares require API access</li>
+                <li>• Instagram engagement data limited (follower counts missing)</li>
+                <li>• Some high-engagement posts may not show current metrics</li>
+                <li>• Private/deleted posts not accessible for verification</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>For real-time engagement data, direct API access to Twitter, Instagram, and Facebook required</p>
+        </div>
+    </div>
+
+    <script>
+        // Platform Reach Chart
+        const platformCtx = document.getElementById('platformChart').getContext('2d');
+        new Chart(platformCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Twitter/X', 'Instagram', 'Facebook'],
+                datasets: [{
+                    label: 'Posts',
+                    data: [148, 21, 5],
+                    backgroundColor: '#8884d8'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Time Distribution Chart
+        const timeCtx = document.getElementById('timeChart').getContext('2d');
+        new Chart(timeCtx, {
+            type: 'line',
+            data: {
+                labels: ['00-06', '06-12', '12-18', '18-24'],
+                datasets: [{
+                    label: 'Posts',
+                    data: [12, 45, 67, 50],
+                    borderColor: '#ff7300',
+                    backgroundColor: 'rgba(255, 115, 0, 0.1)',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Influencer Bar Chart (replacing scatter due to compatibility)
+        const influencerCtx = document.getElementById('influencerChart').getContext('2d');
+        new Chart(influencerCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Live_Dainik', 'vijayaksharma', 'tamil_15', 'lagatarIN', 'FerozeGandhi31', 'RtiCell15796'],
+                datasets: [{
+                    label: 'Followers',
+                    data: [40424, 11722, 8660, 2036, 1735, 1478],
+                    backgroundColor: '#8884d8'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Followers'
+                        },
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `Followers: ${context.parsed.y.toLocaleString()}`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Geographic Chart
+        const geoCtx = document.getElementById('geoChart').getContext('2d');
+        new Chart(geoCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Ranchi', 'Delhi/NCR', 'Mumbai', 'Kolkata', 'Others'],
+                datasets: [{
+                    label: 'Posts',
+                    data: [45, 28, 22, 18, 61],
+                    backgroundColor: '#82ca9d'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
